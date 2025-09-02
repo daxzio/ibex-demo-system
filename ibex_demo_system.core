@@ -156,6 +156,8 @@ targets:
   synth:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx
       - files_constraints
@@ -166,9 +168,41 @@ targets:
     parameters:
       - SRAMInitFile
       - PRIM_DEFAULT_IMPL=prim_pkg::ImplXilinx
+  synth_artya7-35:
+    <<: *default_target
+    default_tool: vivado
+    flags:
+      - target_synth
+    filesets_append:
+      - files_xilinx
+      - files_constraints
+    toplevel: top_artya7
+    tools:
+      vivado:
+        part: "xc7a35tcsg324-1" 
+    parameters:
+      - SRAMInitFile
+      - PRIM_DEFAULT_IMPL=prim_pkg::ImplXilinx
+  synth_artya7-100:
+    <<: *default_target
+    default_tool: vivado
+    flags:
+      - target_synth
+    filesets_append:
+      - files_xilinx
+      - files_constraints
+    toplevel: top_artya7
+    tools:
+      vivado:
+        part: "xc7a100tcsg324-1" 
+    parameters:
+      - SRAMInitFile
+      - PRIM_DEFAULT_IMPL=prim_pkg::ImplXilinx
   synth_cw305:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_cw305
       - files_constraints_cw305
@@ -183,6 +217,8 @@ targets:
   synth_cw312a35:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_cw312a35
       - files_constraints_cw312a35
@@ -196,6 +232,8 @@ targets:
   synth_blackboard:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_blackboard
       - files_constraints_blackboard
@@ -209,6 +247,8 @@ targets:
   synth_boolean:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_boolean
       - files_constraints_boolean
@@ -222,6 +262,8 @@ targets:
   synth_nexysa7:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_nexysa7
       - files_constraints_nexysa7
@@ -235,6 +277,8 @@ targets:
   synth_artys7-25:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_artys7
       - files_constraints_artys7
@@ -248,6 +292,8 @@ targets:
   synth_artys7-50:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth
     filesets_append:
       - files_xilinx_artys7
       - files_constraints_artys7
@@ -261,6 +307,8 @@ targets:
   synth_sonata:
     <<: *default_target
     default_tool: vivado
+    flags:
+      - target_synth_sonata
     filesets_append:
       - files_sonata
       - files_constraints_sonata
